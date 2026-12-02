@@ -1,0 +1,72 @@
+CUT-PLOT-BOARD V1 — GROQ EDITION (WINDOWS QUICK START)
+
+BEFORE YOU START
+- This build uses Groq, not Gemini.
+- Default model: openai/gpt-oss-120b.
+- Alternative model: openai/gpt-oss-20b.
+- API keys must stay in your local .env file. Never send them to anyone or commit .env to GitHub.
+
+1. EXTRACT AND OPEN
+- Extract this ZIP to a normal folder, for example Desktop\CUT-PLOT-BOARD_V1.
+- Open that folder in Visual Studio Code.
+- Select Terminal > New Terminal.
+
+2. CREATE A VIRTUAL ENVIRONMENT
+In PowerShell:
+  py -3.12 -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+
+If you installed Python 3.11, use py -3.11 instead.
+If PowerShell blocks activation, switch the VS Code terminal to Command Prompt and run:
+  py -3.12 -m venv .venv
+  .venv\Scripts\activate.bat
+
+3. INSTALL PACKAGES
+  python -m pip install --upgrade pip
+  python -m pip install -r requirements.txt
+
+4. ADD YOUR GROQ KEY
+- In the project terminal, run:
+  Copy-Item .env.example .env
+- Open .env in VS Code.
+- Replace PASTE_YOUR_GROQ_API_KEY_HERE with your key from https://console.groq.com/keys
+- Save the file. Do not add quotes around the key.
+- Keep the line in this format:
+  GROQ_API_KEY=your_actual_key
+
+5. START CUT-PLOT-BOARD
+  python app.py
+
+Keep the terminal open. Open http://127.0.0.1:5000 in your browser.
+To stop the app, press Ctrl+C in the terminal.
+
+6. VERIFY
+- http://127.0.0.1:5000/health should return {"status":"ok"}
+- http://127.0.0.1:5000/api/status should show configured:true and provider:Groq
+- Then try a short test story.
+
+MODEL SETTINGS
+Default:
+  GROQ_MODEL=openai/gpt-oss-120b
+Alternative if the first model is rate-limited or unavailable:
+  GROQ_MODEL=openai/gpt-oss-20b
+Change the model in .env and restart Flask to apply it. The smaller model is an alternative, not an automatic failover.
+
+FREE-TIER NOTES
+- Free-tier limits can change and are enforced by Groq per account/model.
+- Long movie stories can consume substantial tokens. A 429 response usually means a rate/token limit; wait for the window to reset or use the smaller model.
+- A configured:true status only means a non-empty key was detected. It does not prove the key is valid or quota is available.
+
+TROUBLESHOOTING
+- 'py' not recognized: install Python 3.11/3.12 and enable PATH, then reopen VS Code.
+- 'Activate.ps1 cannot be loaded': use Command Prompt activation shown above.
+- configured:false: ensure .env is in the same folder as app.py and contains GROQ_API_KEY=...
+- 401/403: key is invalid, revoked, or not authorized.
+- 404: check GROQ_MODEL spelling and availability in Groq Console.
+- 429: free-tier rate/token limit; wait or check Groq Console limits.
+- Port 5000 already in use: close the other local Flask process, or set PORT=5001 in .env and restart.
+
+PRIVACY / STORAGE
+- No login or server-side conversation database is included.
+- The browser stores local session data only when autosave is enabled.
+- Story prompts and story content are sent to Groq to generate responses. Review Groq's current terms and privacy documentation before sending confidential material.

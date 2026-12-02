@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0A0F1C">
+  <title>CUT-PLOT-BOARD — is here to help you write your story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') + '?v=hud1' }}">
+</head>
+<body>
+  <div class="hud-grid-overlay" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#ideas" aria-label="cut-plot-board home"><span class="brand-name">CUT-PLOT-BOARD<span class="brand-tagline">IS HERE TO HELP YOU WRITE YOUR STORY</span></span></a>
+    <nav class="page-nav" aria-label="Main navigation"><button id="ideas-tab" class="nav-tab active" type="button" aria-current="page">01&nbsp; Initial Ideas</button><button id="output-tab" class="nav-tab" type="button" disabled>02&nbsp; Your Story</button></nav>
+    <div class="top-actions"><span id="api-status" class="api-status"><i></i> CHECKING ENGINE</span><button id="vault-button" class="icon-button" title="StoryVault settings" aria-label="Open StoryVault settings">◈</button></div>
+  </header>
+  <main class="main-shell">
+    <section id="ideas-page" class="page active-page fade-in" aria-labelledby="ideas-title">
+      <div class="page-kicker"><span class="film-number">SYS / 01</span><span>INITIALISE STORY DEVELOPMENT</span></div>
+      <div class="hero"><p class="eyebrow">STORY DEVELOPMENT SYSTEM · ONLINE</p><h1 id="ideas-title">CUT-PLOT-BOARD<span class="hero-subtitle">IS HERE TO HELP YOU WRITE YOUR STORY</span></h1><p class="lead">Bring your first thought, a character, a feeling or a world. Start with the essentials. cut-plot-board will help shape them into a complete movie story.</p></div>
+      <div class="notice"><span class="notice-icon" aria-hidden="true">[i]</span><div><strong>A note before we begin</strong><p>cut-plot-board develops movie stories, characters, plots and narrative arcs. It does <b>not</b> write screenplays, dialogues or shooting scripts. The screenplay and visual execution remain yours.</p></div></div>
+      <form id="ideas-form" class="ideas-card">
+        <div class="form-heading"><div><p class="eyebrow">YOUR INITIAL IDEAS</p><h2>Let's find the heart of your film.</h2></div><span class="required-note">INPUTS REQUIRED · 05</span></div>
+        <div class="form-grid">
+          <div class="field"><label for="username">YOUR NAME <span>*</span></label><input id="username" maxlength="48" placeholder="What should I call you?" required></div>
+          <div class="field"><label for="theme">01 · THEME <span>*</span></label><textarea id="theme" rows="2" placeholder="What central idea, emotion or question should the story explore?" required></textarea></div>
+          <div class="field"><label for="genre">02 · GENRE <span>*</span></label><input id="genre" placeholder="e.g. Mystery thriller, romance, fantasy" required></div>
+          <div class="field field-wide"><label for="characters">03 · CHARACTERS <span>*</span></label><textarea id="characters" rows="3" placeholder="Names, personalities, motivations and relationships. If you don't specify relationships, cut-plot-board assumes they are friends." required></textarea></div>
+          <div class="field"><label for="runtime">04 · RUNTIME <span>*</span></label><input id="runtime" placeholder="e.g. 120 minutes" required></div>
+          <div class="field"><label for="culture">05 · CULTURAL & LINGUISTIC CONTEXT <span>*</span></label><textarea id="culture" rows="3" placeholder="Region, community, language, customs, traditions, social setting or time period. Language alone isn't the whole culture." required></textarea></div>
+          <div class="field field-wide"><label for="extra-notes">ANYTHING ELSE? <small>OPTIONAL CREATIVE NOTES</small></label><textarea id="extra-notes" rows="3" placeholder="A particular moment, twist, emotion, ending, visual idea or anything you want cut-plot-board to consider..."></textarea></div>
+        </div>
+        <div class="form-footer"><p><span aria-hidden="true">›</span> No account or login. Your working session stays in this browser. Prompts are sent to the configured AI provider to generate responses.</p><button id="develop-button" class="gold-button" type="submit">Develop my story <span>→</span></button></div>
+      </form>
+      <div class="page-foot"><span>CUT-PLOT-BOARD · STORY DEVELOPMENT</span><span>MADE FOR THE STORIES ONLY YOU CAN TELL</span></div>
+    </section>
+
+    <section id="output-page" class="page hidden" aria-labelledby="story-title">
+      <div class="page-kicker"><span class="film-number">SYS / 02</span><span>THE STORY, TAKING SHAPE</span><button id="back-to-ideas" class="back-link" type="button">← Back to initial ideas</button></div>
+      <section id="story-section" class="story-section">
+        <div class="story-top"><div><p class="eyebrow">A STORY BY YOU, DEVELOPED WITH CUT-PLOT-BOARD</p><h1 id="story-title">Your story</h1><p id="story-logline" class="story-logline"></p></div><span id="approval-state" class="state-pill">AWAITING YOUR REVIEW</span></div>
+        <div id="story-content" class="story-content"></div>
+        <div class="director-actions"><div class="revision-box"><label for="revision-input">A NOTE FOR THE NEXT CUT · WANT TO CHANGE SOMETHING?</label><textarea id="revision-input" rows="2" placeholder="Tell cut-plot-board what you'd like to change..."></textarea><button id="revise-button" class="secondary-button">Revise this story ↗</button></div><div class="approve-row"><p>When the story feels right, you make the final call.</p><button id="approve-button" class="gold-button">Approve story <span>→</span></button></div></div>
+        <details class="playground"><summary>Explore further <span>Optional creative tools</span></summary><div class="playground-body"><label for="explore-input">Ask a what-if question or explore another direction</label><textarea id="explore-input" rows="2" placeholder="What if the antagonist wins? What changes if the reveal happens earlier?"></textarea><button id="explore-button" class="secondary-button">Explore possibility ↗</button><div id="explore-result" class="explore-result hidden"></div></div></details>
+        <div class="export-row"><button id="story-pdf" class="secondary-button">Download story PDF</button><button id="conversation-pdf" class="secondary-button">Download conversation PDF</button><button id="json-export" class="text-button">Export StoryVault JSON</button></div>
+      </section>
+      <div class="page-foot"><span>CUT-PLOT-BOARD · YOUR STORY</span><button id="edit-ideas-bottom" class="back-link" type="button">← Return to your ideas</button></div>
+    </section>
+    <section id="vault-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="vault-title"><div class="modal-card"><button id="vault-close" class="modal-close" aria-label="Close settings">×</button><p class="eyebrow">YOUR DEVICE, YOUR PREFERENCES</p><h2 id="vault-title">Settings &amp; StoryVault</h2><p class="muted">Keep a recoverable copy of your cut-plot-board session on this device. Nothing is uploaded by StoryVault.</p><div class="vault-option"><div><strong>Browser autosave</strong><p>Automatically save session changes in this browser's local database.</p></div><label class="switch"><input id="autosave-toggle" type="checkbox"><span></span></label></div><div class="vault-option"><div><strong>Creative freedom</strong><p>Choose how much creative initiative cut-plot-board should take.</p></div><select id="creative-mode" class="mode-select"><option value="strict">Strict</option><option value="collaborative" selected>Collaborative</option><option value="exploratory">Exploratory</option></select></div><div class="vault-option"><div><strong>Download a backup file</strong><p>Export a JSON file that you can import on another device.</p></div><button id="vault-download" class="secondary-button">Download</button></div><div class="vault-option"><div><strong>Restore a backup</strong><p>Import a previous cut-plot-board JSON backup.</p></div><label class="file-button">Choose file<input id="vault-import" type="file" accept=".json,application/json" hidden></label></div><p class="tiny-note">Browser autosave is not a substitute for downloading a backup. Clearing browser data can erase local autosaves.</p></div></section>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') + '?v=2' }}"></script>
+</body></html>
