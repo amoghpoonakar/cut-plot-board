@@ -413,7 +413,7 @@ Creator and developer of CUT-PLOT-BOARD.
 
 ## License
 
-No open-source license has been specified yet. Unless a license is added to the repository, the project remains under its default copyright protection.
+This project is licensed under the **MIT License**. See the [`LICENSE`](LICENSE) file for the full license text.
 
 ---
 
